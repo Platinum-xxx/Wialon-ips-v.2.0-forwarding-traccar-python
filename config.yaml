@@ -1,0 +1,50 @@
+logging:
+  file: logs/log_wialon_forwarder.log
+  level: INFO
+  rotation_hours: 1
+  max_backups: 10
+
+db:
+  server: 127.0.0.1
+  port: 1433
+  database: traccar_ao_glonass
+  username: traccar
+  password: traccar
+
+utc_offset: 3
+poll_interval: 10
+packet_type: D
+
+wialon:
+  auth_interval: 3600        # интервал повторной авторизации (сек)
+  max_attempts: 3          # макс. число попыток отправки
+  retry_delay_base: 2     # базовый интервал между попытками (сек)
+  max_retry_delay: 30     # макс. интервал между попытками (сек)
+
+
+devices:
+  - imei: "860803066730256"
+    password: "NA"
+    servers:
+      - address: "192.168.1.6"
+        port: 12350
+        timeout: 15
+        use_short_imei: false
+        short_imei_length: 8
+        # auth_interval: 1800  # переопределение для этого сервера (опционально)
+        ping_interval: 0  # интервал пинга в секундах (0 — отключить)
+      - address: "192.168.1.251"
+        port: 5039
+        timeout: 10
+        use_short_imei: false
+        AUTH_INTERVAL: 300  # Интервал повторной авторизации (каждые 5 минут)
+        ping_interval: 5  # интервал пинга в секундах (0 — отключить)
+  - imei: "868184060041525"
+    password: "NA"
+    servers:
+      - address: "192.168.1.251"
+        port: 5039
+        timeout: 10
+        use_short_imei: false
+        AUTH_INTERVAL: 300  # Интервал повторной авторизации (каждые 5 минут)
+        ping_interval: 5  # интервал пинга в секундах (0 — отключить)
